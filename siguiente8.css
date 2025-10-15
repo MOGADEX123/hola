@@ -1,0 +1,55 @@
+/* Estilos específicos para siguiente8.html (slider) */
+
+/* Contenedor principal del slider */
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 900px; /* ajustable */
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Área donde se montan las imágenes */
+.slides {
+  position: relative;
+  width: 100%;
+  /* Permitimos que la altura se adapte a la imagen activa hasta un máximo */
+  min-height: 280px;
+  background: #000; /* fondo para letterboxing */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Cada imagen del slider */
+.slide {
+  position: static; /* permite que el contenedor ajuste la altura a la imagen */
+  display: none; /* por defecto ocultas; el JS muestra la activa */
+  max-width: 100%;
+  max-height: 70vh; /* controla altura máxima visible */
+  width: auto;
+  height: auto;
+  object-fit: contain; /* no recorta, muestra todo el contenido */
+  margin: 0 auto;
+  background: #000; /* evita parpadeos en cambios */
+}
+
+/* Opcional: transiciones suaves si más tarde cambiamos a opacidad */
+/* .slide { opacity: 0; transition: opacity .5s ease; }
+   .slide.is-active { opacity: 1; } */
+
+/* Asegurar que el botón de navegación existente quede centrado debajo */
+.boton-contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 10px;
+}
+
+/* Pequeños ajustes responsivos */
+@media (max-width: 480px) {
+  .slider { max-width: 100%; margin: 20px auto; }
+  .slides { min-height: 220px; }
+  .slide { max-height: 50vh; }
+}

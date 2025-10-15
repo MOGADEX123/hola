@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="tu-cancion.mp3" as="audio">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="siguiente8.css" />
+  <title>DISCULPAS</title>
+</head>
+<body>
+ <audio id="musicaFondo">
+    <source src="siguiente7.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+</audio>
+<div id="controlMusica" style="position: fixed; bottom: 20px; right: 20px; background: rgba(0,0,0,0.7); color: white; padding: 10px; border-radius: 20px; cursor: pointer; z-index: 1000;">
+    <span id="iconoMusica">🔊</span>
+</div>
+  <canvas></canvas>
+
+  <div class="inicio">
+    <div class="slider">
+      <div class="slides">
+        <img class="slide" src="siguiente9.jpg" alt="foto 1" />
+        <img class="slide" src="siguiente10.jpg" alt="foto 2" />
+        <img class="slide" src="siguiente11.jpg" alt="foto 3" />
+        <img class="slide" src="siguiente12.jpg" alt="foto 4" />
+        <img class="slide" src="siguiente13.jpg" alt="foto 5" />
+        <img class="slide" src="siguiente14.jpg" alt="foto 6" />
+        <img class="slide" src="siguiente15.jpg" alt="foto 7" />
+        <img class="slide" src="siguiente16.jpg" alt="foto 8" />
+        <img class="slide" src="siguiente17.jpg" alt="foto 9" />
+        <img class="slide" src="siguiente18.jpg" alt="foto 10" />
+        <img class="slide" src="siguiente19.jpg" alt="foto 11" />
+        <img class="slide" src="siguiente22.jpg" alt="foto 12" />
+        <img class="slide" src="siguiente24.jpg" alt="foto 14" />
+        <img class="slide" src="siguiente25.jpg" alt="foto 15" />
+        <img class="slide" src="siguiente26.jpg" alt="foto 16" />
+        <img class="slide" src="siguiente27.jpg" alt="foto 17" />
+        <img class="slide" src="nosotros2.jpg" alt="foto 18" />
+      </div>
+    </div>
+
+    <!-- Botón centrado -->
+    <div class="boton-contenedor">
+        <a href="index.html" class="boton">Inicio</a>
+    </div>
+  </div>
+
+  <script defer src="spript1.js"></script>
+  <script defer src="script.js"></script>
+  <script>
+    function irASiguiente() {
+      alert("Aquí puedes agregar la acción para continuar o mostrar el siguiente texto.");
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      if (!slides.length) return;
+      var index = 0;
+      function show(i) {
+        slides.forEach(function(s, k){ s.style.display = (k === i ? 'block' : 'none'); });
+        index = i;
+      }
+      show(0);
+      setInterval(function(){ show((index + 1) % slides.length); }, 3000);
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+      var audio = document.getElementById('musicaFondo');
+      var control = document.getElementById('controlMusica');
+      var icon = document.getElementById('iconoMusica');
+      function updateIcon(){ if (icon) icon.textContent = (audio && !audio.paused) ? '🔊' : '🔇'; }
+      if (control && audio) {
+        control.addEventListener('click', async function(){
+          try {
+            if (audio.paused) { await audio.play(); }
+            else { audio.pause(); }
+          } catch (e) { console.error('Audio error:', e); }
+          updateIcon();
+        });
+        updateIcon();
+      }
+    });
+  </script>
+</body>
+</html>
